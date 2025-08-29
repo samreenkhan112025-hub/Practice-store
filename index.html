@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Practice Store — GA4 & GTM Sandbox (No Images)</title>
+  <meta name="description" content="Simple e‑commerce site to practice GA4 & Google Tag Manager events. No images."/>
+  
+  <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-54T64TGT');</script>
+<!-- End Google Tag Manager -->
+
+  <style>
+    :root{
+      --bg:#0f172a;       /* slate-900 */
+      --card:#111827;     /* gray-900 */
+      --muted:#334155;    /* slate-600 */
+      --text:#e5e7eb;     /* gray-200 */
+      --accent:#22d3ee;   /* cyan-400 */
+      --accent2:#a78bfa;  /* violet-400 */
+      --ok:#34d399;       /* emerald-400 */
+      --warn:#f59e0b;     /* amber-500 */
+      --danger:#f87171;   /* red-400 */
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#0b1226,var(--bg));color:var(--text);font:16px/1.5 system-ui,Segoe UI,Roboto,Arial}
+    a{color:inherit}
+    .container{max-width:1100px;margin:auto;padding:24px}
+    header{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{font-weight:800;letter-spacing:.4px}
+    .badge{font-size:12px;padding:2px 8px;border:1px solid var(--accent);color:var(--accent);border-radius:999px}
+    nav{display:flex;gap:10px;flex-wrap:wrap}
+    nav a{padding:8px 10px;border-radius:10px;border:1px solid #1f2937;background:#0b1226}
+    nav a.active{border-color:var(--accent2);box-shadow:0 0 0 2px #6d28d9 inset}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .card{grid-column:span 4;background:linear-gradient(180deg,#0b1020,var(--card));border:1px solid #1f2937;border-radius:16px;padding:16px}
+    .card h3{margin:0 0 6px}
+    .price{font-weight:700}
+    .muted{color:#94a3b8}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    button{background:transparent;border:1px solid #263042;color:var(--text);padding:8px 12px;border-radius:12px;cursor:pointer}
+    button.primary{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+    button.warn{border-color:var(--warn)}
+    button.ok{border-color:var(--ok)}
+    .pill{font-size:12px;border:1px solid #334155;padding:2px 8px;border-radius:999px;color:#cbd5e1}
+    .footer{margin-top:36px;padding:24px 0;border-top:1px dashed #334155;color:#9aa7bd}
+    .panel{background:#0b1226;border:1px solid #1f2937;border-radius:16px;padding:16px}
+    .hidden{display:none}
+    input,select,textarea{background:#0b1226;border:1px solid #334155;border-radius:10px;color:var(--text);padding:10px;width:100%}
+    label{font-size:14px;color:#cbd5e1}
+    .col-6{grid-column:span 6}
+    .col-12{grid-column:span 12}
+    .toast{position:fixed;right:16px;bottom:16px;background:#0b1226;border:1px solid #334155;border-left:4px solid var(--ok);padding:12px 14px;border-radius:12px}
+    .link{color:var(--accent)}
+    .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#0b1226;border:1px solid #334155;border-radius:8px;padding:2px 6px;font-size:12px;color:#cbd5e1}
+    .tag{border:1px dashed #334155;padding:2px 8px;border-radius:8px;font-size:12px;color:#a5b4fc}
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-54T64TGT"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  <script>
+    // GA4/GTM Practice: dataLayer init with basic context
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      'event': 'page_view',              // helpful for sanity in GTM preview
+      'page_type': 'home',
+      'logged_in': false,
+      'user_id': null
+    });
+  </script>
+
+  <div class="container">
+    <header class="row">
+      <div class="row" style="gap:12px">
+        <div class="brand">🛍️ Practice Store</div>
+        <span class="badge">GA4 + GTM Sandbox</span>
+        <span class="pill">No Images</span>
+      </div>
+      <div class="row">
+        <button id="btnCart" aria-label="Open cart" class="primary" data-gtm="open_cart">Cart (<span id="cartCount">0</span>)</button>
+        <button id="btnDebug" class="warn" title="Toggle Debug Panel">Debug</button>
+      </div>
+    </header>
+
+    <nav class="row" id="categoryNav">
+      <!-- nav buttons injected by JS -->
+    </nav>
+
+    <section class="grid" id="productGrid" aria-live="polite">
+      <!-- product cards injected by JS -->
+    </section>
+
+    <section id="debugPanel" class="panel hidden" aria-live="polite">
+      <div class="row" style="justify-content:space-between">
+        <strong>Debug Panel</strong>
+        <div>
+          <button id="btnClearStorage" class="warn">Clear Cart</button>
+          <button id="btnFakeLogin" class="ok">Toggle Login</button>
+        </div>
+      </div>
+      <p class="muted">Recent <span class="kbd">dataLayer</span> events will appear in console. Use GTM Preview for full visibility.</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <span class="tag">view_item_list</span>
+        <span class="tag">view_item</span>
+        <span class="tag">add_to_cart</span>
+        <span class="tag">remove_from_cart</span>
+        <span class="tag">view_cart</span>
+        <span class="tag">begin_checkout</span>
+        <span class="tag">add_payment_info</span>
+        <span class="tag">purchase</span>
+      </div>
+    </section>
+
+    <!-- Cart / Checkout Modal -->
+    <dialog id="cartModal" style="max-width:720px;width:96%;background:#0b1226;border:1px solid #334155;border-radius:16px;color:var(--text)">
+      <form method="dialog">
+        <header class="row" style="justify-content:space-between;margin-bottom:8px">
+          <h3 style="margin:0">Your Cart</h3>
+          <button id="btnCloseCart" aria-label="Close cart">✕</button>
+        </header>
+      </form>
+      <div id="cartItems" class="panel" style="margin-bottom:12px;max-height:240px;overflow:auto"></div>
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <div class="muted">Subtotal: <span id="subtotal">₹0</span></div>
+          <div class="muted">Shipping: <span id="shipping">₹40</span></div>
+          <div class="muted">Tax (18% GST): <span id="tax">₹0</span></div>
+          <div class="price">Total: <span id="grandTotal">₹0</span></div>
+        </div>
+        <div class="row">
+          <button id="btnBeginCheckout" class="primary" data-gtm="begin_checkout">Begin Checkout</button>
+        </div>
+      </div>
+
+      <section id="checkoutSection" class="panel hidden" style="margin-top:16px">
+        <h3 style="margin-top:0">Checkout</h3>
+        <div class="grid">
+          <div class="col-6">
+            <label>Full Name
+              <input id="name" placeholder="Simran K" required>
+            </label>
+          </div>
+          <div class="col-6">
+            <label>Email
+              <input id="email" type="email" placeholder="simran@example.com" required>
+            </label>
+          </div>
+          <div class="col-12">
+            <label>Address
+              <input id="address" placeholder="House no, street, city" required>
+            </label>
+          </div>
+          <div class="col-6">
+            <label>Payment Method
+              <select id="payment">
+                <option value="card">Card</option>
+                <option value="upi">UPI</option>
+                <option value="cod">Cash on Delivery</option>
+              </select>
+            </label>
+          </div>
+          <div class="col-6">
+            <label>Coupon Code (optional)
+              <input id="coupon" placeholder="SAVE10">
+            </label>
+          </div>
+        </div>
+        <div class="row" style="justify-content:flex-end;margin-top:10px">
+          <button id="btnPay" class="ok" data-gtm="purchase">Pay Now</button>
+        </div>
+      </section>
+    </dialog>
+
+    <footer class="footer">
+      <div>Made for <span class="kbd">GA4</span> + <span class="kbd">GTM</span> practice • No images • Single file HTML</div>
+      <div>How‑to: Paste GTM head/body snippets, open GTM Preview, test events. URL param <span class="kbd">?debug=1</span> opens the debug panel automatically.</div>
+    </footer>
+  </div>
+
+  <script>
+    // -----------------------
+    // Fake catalog (no images)
+    // -----------------------
+    const products = [
+      {id:'SKU-TEE-001', name:'Basic Tee', brand:'Practice', category:'Apparel', item_variant:'Black/XS', price:399},
+      {id:'SKU-TEE-002', name:'Basic Tee', brand:'Practice', category:'Apparel', item_variant:'Black/M', price:399},
+      {id:'SKU-HOOD-001', name:'Cozy Hoodie', brand:'Practice', category:'Apparel', item_variant:'Gray/L', price:1199},
+      {id:'SKU-MUG-001', name:'Coffee Mug', brand:'Practice', category:'Home', item_variant:'300ml', price:249},
+      {id:'SKU-NOTE-001', name:'Notebook', brand:'Practice', category:'Stationery', item_variant:'A5 / 120p', price:199},
+      {id:'SKU-BAG-001', name:'Tote Bag', brand:'Practice', category:'Accessories', item_variant:'Cotton', price:299},
+    ];
+    const categories = [...new Set(products.map(p=>p.category))];
+
+    // State helpers
+    const $ = (sel)=>document.querySelector(sel);
+    const cartKey = 'practice_cart_v1';
+    const userKey = 'practice_user_logged_in';
+
+    const getCart = ()=> JSON.parse(localStorage.getItem(cartKey)||'[]');
+    const setCart = (items)=> localStorage.setItem(cartKey, JSON.stringify(items));
+    const cartCount = ()=> getCart().reduce((n,i)=>n+i.quantity,0);
+
+    function formatINR(num){
+      return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(num);
+    }
+
+    // UI builders
+    function renderNav(){
+      const nav = $('#categoryNav');
+      const btnAll = document.createElement('a');
+      btnAll.href = '#'; btnAll.textContent = 'All'; btnAll.className='active';
+      btnAll.onclick=(e)=>{e.preventDefault(); renderGrid(); setActive(btnAll)};
+      nav.appendChild(btnAll);
+      categories.forEach(cat=>{
+        const a=document.createElement('a'); a.href='#'; a.textContent=cat;
+        a.onclick=(e)=>{e.preventDefault(); renderGrid(cat); setActive(a); trackViewItemList(cat)};
+        nav.appendChild(a);
+      });
+      function setActive(a){[...nav.children].forEach(c=>c.classList.remove('active')); a.classList.add('active');}
+    }
+
+    function renderGrid(filterCat){
+      const grid = $('#productGrid'); grid.innerHTML='';
+      (filterCat?products.filter(p=>p.category===filterCat):products).forEach(p=>{
+        const card=document.createElement('article'); card.className='card';
+        card.innerHTML=`
+          <h3>${p.name}</h3>
+          <div class="muted">${p.brand} • ${p.category} • ${p.item_variant}</div>
+          <div class="price" style="margin:8px 0">${formatINR(p.price)}</div>
+          <div class="row">
+            <button data-gtm="view_item" data-id="${p.id}" class="primary">View</button>
+            <button data-gtm="add_to_cart" data-id="${p.id}">Add to Cart</button>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    function updateCartBadge(){ $('#cartCount').textContent = cartCount(); }
+
+    // -----------------------
+    // Tracking helpers (GA4)
+    // -----------------------
+    function ga4Item(product, qty){
+      return {
+        item_id: product.id,
+        item_name: product.name,
+        item_brand: product.brand,
+        item_category: product.category,
+        item_variant: product.item_variant,
+        price: product.price,
+        quantity: qty ?? 1,
+        currency: 'INR'
+      };
+    }
+
+    function pushDL(obj){
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(obj);
+      console.log('[dataLayer]', obj);
+    }
+
+    function trackViewItemList(cat){
+      const listItems = (cat?products.filter(p=>p.category===cat):products).map((p,idx)=> ({...ga4Item(p,1), index: idx+1}));
+      pushDL({
+        event: 'view_item_list',
+        item_list_id: cat || 'All',
+        item_list_name: cat || 'All Products',
+        items: listItems
+      });
+    }
+
+    function trackViewItem(product){
+      pushDL({
+        event: 'view_item',
+        items: [ga4Item(product,1)]
+      });
+      alert(`${product.name} — details opened (no images).`);
+    }
+
+    function trackAddToCart(product){
+      const cart = getCart();
+      const idx = cart.findIndex(i=>i.id===product.id);
+      if(idx>-1){ cart[idx].quantity += 1; }
+      else { cart.push({id:product.id, quantity:1, price:product.price}); }
+      setCart(cart); updateCartBadge(); renderCart();
+      pushDL({
+        event:'add_to_cart',
+        currency:'INR',
+        value: product.price,
+        items:[ga4Item(product,1)]
+      });
+    }
+
+    function trackRemoveFromCart(product){
+      const cart = getCart().filter(i=>i.id!==product.id);
+      setCart(cart); updateCartBadge(); renderCart();
+      pushDL({
+        event:'remove_from_cart',
+        currency:'INR',
+        value: product.price,
+        items:[ga4Item(product,1)]
+      });
+    }
+
+    function trackViewCart(){
+      const cart = getCart();
+      const items = cart.map(ci=>{
+        const p = products.find(pp=>pp.id===ci.id);
+        return ga4Item(p, ci.quantity);
+      });
+      const value = cart.reduce((sum,i)=> sum + i.price*i.quantity, 0);
+      pushDL({ event:'view_cart', currency:'INR', value, items });
+    }
+
+    function trackBeginCheckout(){
+      const cart = getCart();
+      if(!cart.length){ alert('Cart is empty'); return; }
+      const items = cart.map(ci=>{ const p=products.find(pp=>pp.id===ci.id); return ga4Item(p, ci.quantity); });
+      const value = cart.reduce((s,i)=> s + i.price*i.quantity, 0);
+      pushDL({ event:'begin_checkout', currency:'INR', value, coupon: $('#coupon').value || undefined, items });
+      $('#checkoutSection').classList.remove('hidden');
+    }
+
+    function trackAddPaymentInfo(){
+      const cart = getCart();
+      const items = cart.map(ci=>{ const p=products.find(pp=>pp.id===ci.id); return ga4Item(p, ci.quantity); });
+      const value = cart.reduce((s,i)=> s + i.price*i.quantity, 0);
+      pushDL({ event:'add_payment_info', currency:'INR', value, payment_type: $('#payment').value, items });
+    }
+
+    function trackPurchase(){
+      const cart = getCart();
+      if(!cart.length){ alert('Cart empty'); return; }
+      const items = cart.map(ci=>{ const p=products.find(pp=>pp.id===ci.id); return ga4Item(p, ci.quantity); });
+      const value = cart.reduce((s,i)=> s + i.price*i.quantity, 0);
+      const shipping = 40; const tax = Math.round(value*0.18);
+      const total = value + shipping + tax;
+      const orderId = 'ORDER-' + Math.floor(Math.random()*1e6);
+      pushDL({
+        event:'purchase',
+        transaction_id: orderId,
+        value: total,
+        tax: tax,
+        shipping: shipping,
+        currency:'INR',
+        coupon: $('#coupon').value || undefined,
+        items
+      });
+      alert('Payment success! Order '+orderId);
+      setCart([]); updateCartBadge(); renderCart();
+      $('#cartModal').close();
+    }
+
+    // -----------------------
+    // Cart rendering & totals
+    // -----------------------
+    function renderCart(){
+      const wrap = $('#cartItems');
+      const cart = getCart();
+      if(!cart.length){ wrap.innerHTML = '<div class="muted">Cart is empty</div>'; }
+      else {
+        wrap.innerHTML = '';
+        cart.forEach(ci=>{
+          const p = products.find(pp=>pp.id===ci.id);
+          const row = document.createElement('div');
+          row.className='row'; row.style.justifyContent='space-between'; row.style.marginBottom='6px';
+          row.innerHTML = `
+            <div>${p.name} <span class="muted">(${p.item_variant})</span> × ${ci.quantity}</div>
+            <div class="row">
+              <span class="muted" style="min-width:80px;text-align:right">${formatINR(p.price*ci.quantity)}</span>
+              <button data-gtm="remove_from_cart" data-id="${p.id}">Remove</button>
+            </div>`;
+          wrap.appendChild(row);
+        });
+      }
+      const value = cart.reduce((s,i)=> s + i.price*i.quantity, 0);
+      const shipping = cart.length ? 40 : 0;
+      const tax = Math.round(value*0.18);
+      $('#subtotal').textContent = formatINR(value);
+      $('#shipping').textContent = formatINR(shipping);
+      $('#tax').textContent = formatINR(tax);
+      $('#grandTotal').textContent = formatINR(value+shipping+tax);
+    }
+
+    // -----------------------
+    // Event listeners (DOM)
+    // -----------------------
+    document.addEventListener('click', (e)=>{
+      const btn = e.target.closest('button');
+      if(!btn) return;
+      const action = btn.getAttribute('data-gtm');
+      const id = btn.getAttribute('data-id');
+      if(action==='view_item'){
+        const p = products.find(pp=>pp.id===id); trackViewItem(p);
+      }
+      if(action==='add_to_cart'){
+        const p = products.find(pp=>pp.id===id); trackAddToCart(p);
+      }
+      if(action==='remove_from_cart'){
+        const p = products.find(pp=>pp.id===id); trackRemoveFromCart(p);
+      }
+    });
+
+    // Open/close cart
+    $('#btnCart').addEventListener('click', ()=>{ $('#cartModal').showModal(); renderCart(); trackViewCart(); });
+    $('#btnCloseCart').addEventListener('click', ()=>{ $('#cartModal').close(); });
+
+    // Checkout flow
+    $('#btnBeginCheckout').addEventListener('click', ()=>{ trackBeginCheckout(); });
+    $('#payment').addEventListener('change', ()=>{ trackAddPaymentInfo(); });
+    $('#btnPay').addEventListener('click', ()=>{ trackAddPaymentInfo(); trackPurchase(); });
+
+    // Debug panel
+    $('#btnDebug').addEventListener('click', ()=> $('#debugPanel').classList.toggle('hidden'));
+    $('#btnClearStorage').addEventListener('click', ()=>{ localStorage.removeItem(cartKey); renderCart(); updateCartBadge(); alert('Cart cleared'); });
+    $('#btnFakeLogin').addEventListener('click', ()=>{
+      const now = !(localStorage.getItem(userKey)==='true');
+      localStorage.setItem(userKey, now);
+      pushDL({event:'login_state_change', logged_in: now, user_id: now? 'user_123' : null});
+      alert('Logged '+(now?'in':'out'));
+    });
+
+    // Initial render
+    renderNav();
+    renderGrid();
+    updateCartBadge();
+    trackViewItemList();
+
+    // Open debug panel via URL param ?debug=1
+    const params = new URLSearchParams(location.search);
+    if(params.get('debug')==='1'){ $('#debugPanel').classList.remove('hidden'); }
+  </script>
+</body>
+</html>
